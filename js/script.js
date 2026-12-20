@@ -120,6 +120,10 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('form[data-ajax-form]').forEach((ajaxForm) => {
     ajaxForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if(!ajaxForm.checkValidity()){
+        ajaxForm.reportValidity();
+        return;
+      }
       const successEl = ajaxForm.querySelector('.form-success');
       const submitBtn = ajaxForm.querySelector('button[type="submit"]');
       const originalLabel = submitBtn ? submitBtn.textContent : '';

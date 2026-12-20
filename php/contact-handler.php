@@ -82,11 +82,17 @@ if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($em
     $errors[] = 'Please provide a valid email address.';
 }
 
-if ($phone !== '' && !preg_match('/^[0-9+\-\s().]{6,20}$/', $phone)) {
+$isQuoteRequest = $subject === 'Request A Quote';
+
+if ($isQuoteRequest && $phone === '') {
+    $errors[] = 'Please provide your phone number.';
+} elseif ($phone !== '' && !preg_match('/^[0-9+\-\s().]{6,20}$/', $phone)) {
     $errors[] = 'Please provide a valid phone number.';
 }
 
-if ($address !== '' && mb_strlen($address) > 255) {
+if ($isQuoteRequest && $address === '') {
+    $errors[] = 'Please provide the property address.';
+} elseif ($address !== '' && mb_strlen($address) > 255) {
     $errors[] = 'Please provide a valid address (up to 255 characters).';
 }
 
