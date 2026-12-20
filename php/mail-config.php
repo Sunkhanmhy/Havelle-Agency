@@ -19,11 +19,11 @@
  *   MAIL_SMTP_PASS        smtp-password
  *   MAIL_SMTP_PORT        587
  *   MAIL_SMTP_ENCRYPTION  tls|ssl
- *   MAIL_FROM_ADDRESS     no-reply@havelle-agency.com
+ *   MAIL_FROM_ADDRESS     no-reply@havelle-agency.com.ng
  *   MAIL_FROM_NAME        Havelle Agency Website
- *   MAIL_TO_ADDRESS       support@havelle-agency.com
+ *   MAIL_TO_ADDRESS       support@havelle-agency.com.ng
  *   MAIL_TO_NAME          Havelle Agency Support
- *   ALLOWED_ORIGIN        https://www.havelle-agency.com
+ *   ALLOWED_ORIGIN        https://www.havelle-agency.com.ng
  *
  * For local testing you can export these in your shell before starting
  * the PHP dev server, e.g.:
@@ -47,9 +47,9 @@ return [
     'smtp_pass'  => mc_env('MAIL_SMTP_PASS', ''),
     'smtp_port'  => (int) mc_env('MAIL_SMTP_PORT', '587'),
     'smtp_secure'=> mc_env('MAIL_SMTP_ENCRYPTION', 'tls'),
-    'from_email' => mc_env('MAIL_FROM_ADDRESS', 'no-reply@havelle-agency.com'),
+    'from_email' => mc_env('MAIL_FROM_ADDRESS', 'no-reply@havelle-agency.com.ng'),
     'from_name'  => mc_env('MAIL_FROM_NAME', 'Havelle Agency Website'),
-    'to_email'   => mc_env('MAIL_TO_ADDRESS', 'support@havelle-agency.com'),
+    'to_email'   => mc_env('MAIL_TO_ADDRESS', 'support@havelle-agency.com.ng'),
     'to_name'    => mc_env('MAIL_TO_NAME', 'Havelle Agency Support'),
     'allowed_origin' => mc_env('ALLOWED_ORIGIN', ''),
 ];

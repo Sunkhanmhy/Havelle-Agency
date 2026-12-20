@@ -58,7 +58,7 @@ $subject = trim((string) ($_POST['subject'] ?? 'General Inquiry'));
 $message = trim((string) ($_POST['message'] ?? ''));
 
 // The "Request Clean-up Quote" form (services.html) collects structured
-// fields instead of a free-text message — build a readable message from
+// fields instead of a free-text message, build a readable message from
 // them when no explicit message was submitted.
 $address      = trim((string) ($_POST['address'] ?? ''));
 $propertyType = trim((string) ($_POST['property_type'] ?? ''));
@@ -135,7 +135,7 @@ try {
         ['email' => $email, 'name' => $name]
     );
 
-    mc_respond(true, "Thank you, {$name}! Your message has been sent — a Havelle Agency representative will reach out within 24 hours.");
+    mc_respond(true, "Thank you, {$name}! Your message has been sent, our representative will reach out within 24 hours.");
 } catch (Throwable $e) {
     error_log('Havelle Agency contact form mail error: ' . $e->getMessage());
     mc_respond(false, 'Sorry, your message could not be sent right now. Please try again later or email us directly.', 500);
