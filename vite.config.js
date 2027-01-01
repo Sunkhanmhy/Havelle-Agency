@@ -4,6 +4,21 @@ import { defineConfig } from 'vite';
 // form + one-time payment iframe). No JS bundling/build step is required —
 // Vite is only wired up for teams that want a local dev server with HMR.
 export default defineConfig({
+  build: {
+    rollupOptions: {
+      input: [
+        'index.html',
+        'about.html',
+        'services.html',
+        'subscription.html',
+        'contact.html',
+        'one-time-payment.html',
+        'terms-of-service.html',
+        'data-protection.html',
+        'privacy-policy.html',
+      ],
+    },
+  },
   server: {
     port: 5173,
     strictPort: false,
